@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="501" height="671" viewBox="0 0 501 671" role="img" aria-labelledby="title description">
+  <title id="title">How ReLU networks approximate curves · Architecture and data flow</title>
+  <desc id="description">Target function y = x² → Build shifted ReLU features. Build shifted ReLU features → Fit weights by least squares. Fit weights by least squares → Sum the weighted activations. Sum the weighted activations → Compare the fitted curve and MSE. Compare the fitted curve and MSE → Build shifted ReLU features (Repeat with more units).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="499" height="669" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M202.5,76.34 C202.5,86.55 202.5,97.75 202.5,108.44" class="edge-bg"/><path d="M202.5,76.34 C202.5,86.55 202.5,97.75 202.5,108.44" class="edge"/><polygon class="arrow" points="206.11,108.34 202.5,118.64 198.9,108.34"/></g>
+    <g class="gray"><path d="M179.51,191.22 C172,202.06 163.5,214.34 155.36,226.09" class="edge-bg"/><path d="M179.51,191.22 C172,202.06 163.5,214.34 155.36,226.09" class="edge"/><polygon class="arrow" points="158.47,227.93 149.64,234.35 152.54,223.83"/></g>
+    <g class="gray"><path d="M122.33,314.09 C122.91,340.29 123.71,375.73 124.35,404.64" class="edge-bg"/><path d="M122.33,314.09 C122.91,340.29 123.71,375.73 124.35,404.64" class="edge"/><polygon class="arrow" points="127.95,404.34 124.58,414.72 120.74,404.5"/></g>
+    <g class="gray"><path d="M149.85,495.3 C156.98,506.22 164.89,518.34 172.43,529.88" class="edge-bg"/><path d="M149.85,495.3 C156.98,506.22 164.89,518.34 172.43,529.88" class="edge"/><polygon class="arrow" points="175.33,527.74 177.95,538.34 169.3,531.68"/></g>
+    <g class="gray"><path d="M233.67,541.82 C242.85,527.93 251.81,511.5 256.5,495.01 287.75,385.14 289.92,347.23 256.5,238 252.8,225.89 246.57,213.96 239.64,203.16" class="edge-bg"/><path d="M233.67,541.82 C242.85,527.93 251.81,511.5 256.5,495.01 287.75,385.14 289.92,347.23 256.5,238 252.8,225.89 246.57,213.96 239.64,203.16" class="edge"/><polygon class="arrow" points="236.71,205.26 233.84,194.74 242.65,201.18"/></g>
+    <g class="ink"><rect class="node" x="97.5" y="0" width="210" height="76" rx="14"/><circle class="well" cx="128.5" cy="38" r="20"/><use xlink:href="#i-code" transform="translate(115.3,24.8) scale(.55)"/><text x="223.5" y="32.5" class="main">Target function</text><text x="223.5" y="55.5" class="sub">y = x²</text></g>
+    <g class="green"><rect class="node" x="47" y="123" width="311" height="68" rx="14"/><circle class="well" cx="78" cy="157" r="20"/><use xlink:href="#i-pen" transform="translate(64.8,143.8) scale(.55)"/><text x="223.5" y="163" class="main">Build shifted ReLU features</text></g>
+    <g class="green"><rect class="node" x="0" y="238" width="243" height="76" rx="14"/><circle class="well" cx="31" cy="276" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,262.8) scale(.55)"/><text x="142.5" y="270.5" class="main">Fit weights by least</text><text x="142.5" y="293.5" class="main">squares</text></g>
+    <g class="green"><rect class="node" x="8.5" y="419.01" width="234" height="76" rx="14"/><circle class="well" cx="39.5" cy="457.01" r="20"/><use xlink:href="#i-scale" transform="translate(26.3,443.81) scale(.55)"/><text x="146.5" y="451.51" class="main">Sum the weighted</text><text x="146.5" y="474.51" class="main">activations</text></g>
+    <g class="violet"><rect class="node" x="57.5" y="542.01" width="294" height="76" rx="14"/><circle class="well" cx="88.5" cy="580.01" r="20"/><use xlink:href="#i-scale" transform="translate(75.3,566.81) scale(.55)"/><text x="225.5" y="574.51" class="main">Compare the fitted curve</text><text x="225.5" y="597.51" class="main">and MSE</text></g>
+    <g class="gray"><rect class="pill" x="284.76" y="341" width="160" height="51" rx="10"/><text x="364.76" y="361.6" class="badge">Repeat with more</text><text x="364.76" y="382.6" class="badge">units</text></g>
+  </g>
+</svg>
